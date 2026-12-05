@@ -17,6 +17,4 @@ This project serves as the showcase for my professional work. It highlights:
 
 ## Contact
 
-Want to discuss or collaborate? Feel free to contact me through my professional networks.
-
-📨 Mail: [mndacleu@outook.com](mailto:mndacleu@outook.com)
+Want to discuss or collaborate? Use the contact form on the portfolio.

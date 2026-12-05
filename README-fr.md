@@ -17,6 +17,4 @@ Ce projet est la vitrine de mon activité professionnelle. Il met en lumière :
 
 ## Contact
 
-Envie d'échanger ou de collaborer ? N'hésitez pas à me contacter via mes réseaux professionnels.
-
-📨 Mail: [mndacleu@outook.com](mailto:mndacleu@outook.com)
+Envie d'échanger ou de collaborer ? Utilisez le formulaire de contact du portfolio.
