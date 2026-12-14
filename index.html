@@ -53,17 +53,17 @@
     --teal-50: #EEF8F6; --teal-100: #D8EFEB; --teal-200: #B7DFD9; --teal-300: #83C5BE;
     --teal-400: #4FA39E; --teal-500: #247F82; --teal-600: #17656B; --teal-700: #124D55; --teal-900: #0C3038;
     --coral-50: #FFF2EC; --coral-100: #FFDCD0; --coral-300: #F6A18A; --coral-500: #D96852;
-    --white: #FFFDF9;
-    --page-background: #FFFDF9;
-    --nav-background: rgba(255, 253, 249, 0.72);
-    --nav-scrolled-background: rgba(255, 253, 249, 0.84);
-    --section-background: linear-gradient(180deg, #FBFDFC 0%, #F0F5F4 100%);
+    --white: #FFFFFF;
+    --page-background: #FFFFFF;
+    --nav-background: rgba(255, 255, 255, 0.72);
+    --nav-scrolled-background: rgba(255, 255, 255, 0.85);
+    --section-background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%);
     --text-primary: #122624;
-    --border-subtle: rgba(36, 127, 130, 0.16);
+    --border-subtle: rgba(36, 127, 130, 0.18);
     --accent-foreground: #171717;
-    --footer-bg: #0C3038;
-    --card-bg: rgba(255, 253, 249, 0.78);
-    --card-border: rgba(36, 127, 130, 0.12);
+    --footer-bg: #FFFFFF;
+    --card-bg: rgba(246, 249, 249, 0.9);
+    --card-border: rgba(36, 127, 130, 0.16);
     --card-hover-border: var(--yellow-400);
     --card-hover-shadow: 0 16px 32px -8px rgba(36, 127, 130, 0.14);
     --gray-50: #F8FAF9; --gray-100: #EEF2F1; --gray-200: #D9E2E0; --gray-300: #B8C8C6;
@@ -1071,6 +1071,16 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
 .footer-nav a:hover { color: var(--yellow-400); }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding-top: 1.2rem; }
 .footer-bottom p { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.55); margin: 0; }
+/* ===== Footer clair (blanc pur) ===== */
+html[data-theme="light"] .footer { color: var(--gray-900); }
+html[data-theme="light"] .footer::before { opacity: 0.8; }
+html[data-theme="light"] .footer-top { border-bottom-color: rgba(18, 38, 36, 0.12); }
+html[data-theme="light"] .footer-brand { color: var(--gray-900); }
+html[data-theme="light"] .footer-nav a { color: var(--gray-600); }
+html[data-theme="light"] .footer-nav a:hover { color: var(--yellow-700); }
+html[data-theme="light"] .footer-bottom p { color: var(--gray-500); }
+html[data-theme="light"] .footer-link { color: var(--yellow-700); }
+html[data-theme="light"] .footer-link:hover { color: var(--yellow-800); }
 @media (max-width: 768px) {
     .footer-top { flex-direction: column; align-items: flex-start; }
     .footer-bottom { flex-direction: column; align-items: flex-start; }
