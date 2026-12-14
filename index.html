@@ -973,8 +973,10 @@ html[data-theme="dark"] :where(.about-card, .project-card, .skill-tile, .credent
 
 /* ===== Allègement du fond animé mobile ===== */
 @media (max-width: 768px) {
-    .aurora-blob { filter: blur(48px); opacity: 0.5; animation-duration: 30s; }
-    html[data-theme="dark"] .aurora-blob { opacity: 0.64; }
+    .section-alt { -webkit-mask-image: none; mask-image: none; }
+    .aurora-blob { filter: blur(44px); opacity: 0.45; animation: none; will-change: auto; }
+    .a3, .a4 { display: none; }
+    html[data-theme="dark"] .aurora-blob { opacity: 0.6; }
 }
 #skills,
 #certifications { overflow-anchor: none; }
@@ -1138,6 +1140,39 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
 @media (max-width: 768px) {
     .powerbi-block { margin-top: 3.5rem; }
 }
+
+/* ===== Fluidité mobile : blur, menu ===== */
+@media (max-width: 768px) {
+    .navbar,
+    .navbar.scrolled {
+        background: var(--page-background);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+    .about-card,
+    .project-card,
+    .powerbi-item,
+    .skill-tabs,
+    .cert-tabs,
+    .btn-show-more,
+    .btn-secondary,
+    .skill-tile,
+    .credential-tile {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+    .grain { display: none; }
+    .nav-links {
+        background: var(--page-background);
+        visibility: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.3s;
+    }
+    .nav-links.active {
+        visibility: visible;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    body.menu-open { overflow: hidden; }
+}
 </style>
 </head>
 <body>
@@ -1186,9 +1221,9 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
                         <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
                     </button>
                 </div>
-                <button class="mobile-menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+                <button class="mobile-menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
             </div>
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-nav">
                 <li><a href="#about" data-i18n="nav_about">À propos</a></li>
                 <li><a href="#projects" data-i18n="nav_projects">Projets</a></li>
                 <li><a href="#skills" data-i18n="nav_skills">Compétences</a></li>
@@ -1229,7 +1264,7 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
             <div class="hero-image">
                 <div class="profile-frame">
                     <div class="profile-glow"></div>
-                    <img src="images/Maxime-NDACLEU.jpg" alt="Maxime NDACLEU" class="profile-img" width="411" height="409" decoding="async" onerror="this.style.display='none'">
+                    <img src="images/Maxime-NDACLEU.webp" alt="Maxime NDACLEU" class="profile-img" width="928" height="1152" decoding="async" fetchpriority="high" onerror="this.style.display='none'">
                     <div class="profile-decoration"></div>
                 </div>
             </div>
@@ -1282,7 +1317,7 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
         <div class="projects-grid">
             <article class="project-card fade-in">
                 <div class="project-image">
-                    <img src="images/country-risk-desk.jpeg" alt="Country Risk Desk" width="1343" height="630" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                    <img src="images/country-risk-desk.webp" alt="Country Risk Desk" width="1200" height="750" loading="lazy" decoding="async" onerror="this.style.display='none'">
                                     </div>
                 <div class="project-content">
                     <div class="project-header"><h3>Country Risk Desk</h3><span class="project-year">2026</span></div>
@@ -1302,7 +1337,7 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
 
             <article class="project-card fade-in">
                 <div class="project-image">
-                    <img src="images/world-economic-dashboard.jpeg" alt="Global Economic Intelligence Dashboard" width="1240" height="580" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                    <img src="images/world-economic-dashboard.webp" alt="Global Economic Intelligence Dashboard" width="1200" height="552" loading="lazy" decoding="async" onerror="this.style.display='none'">
                                     </div>
                 <div class="project-content">
                     <div class="project-header"><h3>Global Economic Intelligence Dashboard</h3><span class="project-year">2026</span></div>
@@ -1322,7 +1357,7 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
 
             <article class="project-card fade-in">
                 <div class="project-image">
-                    <img src="images/cameroon-banking-benchmark.jpg" alt="Cameroun Banking Benchmark" width="1351" height="633" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                    <img src="images/cameroon-banking-benchmark.webp" alt="Cameroun Banking Benchmark" width="1200" height="562" loading="lazy" decoding="async" onerror="this.style.display='none'">
                                     </div>
                 <div class="project-content">
                     <div class="project-header"><h3>Cameroun Banking Benchmark</h3><span class="project-year">2026</span></div>
@@ -1340,7 +1375,7 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
             </article>
             <article class="project-card fade-in">
                 <div class="project-image">
-                    <img src="images/co2-atlas.png" alt="CO2 Atlas" width="1280" height="640" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                    <img src="images/co2-atlas.webp" alt="CO2 Atlas" width="1200" height="561" loading="lazy" decoding="async" onerror="this.style.display='none'">
                                     </div>
                 <div class="project-content">
                     <div class="project-header"><h3>CO2 Atlas</h3><span class="project-year">2026</span></div>
@@ -1367,7 +1402,7 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
             <div class="powerbi-list">
                 <article class="powerbi-item fade-in">
                     <div class="powerbi-shot">
-                        <img src="powerbi/screenshots/Global_Economic_Intelligence_Dashboard.png" alt="Aperçu du dashboard Power BI Global Economic Intelligence Dashboard" width="974" height="544" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                        <img src="powerbi/screenshots/Global_Economic_Intelligence_Dashboard.webp" alt="Aperçu du dashboard Power BI Global Economic Intelligence Dashboard" width="974" height="544" loading="lazy" decoding="async" onerror="this.style.display='none'">
                     </div>
                     <div class="powerbi-details">
                         <div class="powerbi-head">
@@ -1381,7 +1416,7 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
                 </article>
                 <article class="powerbi-item fade-in">
                     <div class="powerbi-shot">
-                        <img src="powerbi/screenshots/co2_atlas.png" alt="Aperçu du dashboard Power BI CO2 Atlas" width="975" height="543" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                        <img src="powerbi/screenshots/co2_atlas.webp" alt="Aperçu du dashboard Power BI CO2 Atlas" width="975" height="543" loading="lazy" decoding="async" onerror="this.style.display='none'">
                     </div>
                     <div class="powerbi-details">
                         <div class="powerbi-head">
@@ -2511,8 +2546,24 @@ document.querySelectorAll('section[id]').forEach(s => spyObserver.observe(s));
 /* ===== Menu mobile ===== */
 const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
 const navLinks = document.querySelector('.nav-links');
-mobileMenuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
-document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+function setMobileMenu(open) {
+    navLinks.classList.toggle('active', open);
+    mobileMenuToggle.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
+}
+mobileMenuToggle.addEventListener('click', () => setMobileMenu(!navLinks.classList.contains('active')));
+document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => setMobileMenu(false)));
+document.addEventListener('click', (e) => {
+    if (!navLinks.classList.contains('active')) return;
+    if (navLinks.contains(e.target) || mobileMenuToggle.contains(e.target)) return;
+    setMobileMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+        setMobileMenu(false);
+        mobileMenuToggle.focus();
+    }
+});
 
 /* ===== Animations scroll ===== */
 const observer = new IntersectionObserver((entries) => {
