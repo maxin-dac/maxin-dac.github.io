@@ -22,9 +22,6 @@
 <link rel="canonical" href="https://maxin-dac.github.io/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231B3A63'/%3E%3Cstop offset='1' stop-color='%230A1D38'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFD166'/%3E%3Cstop offset='1' stop-color='%23F2B544'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23sky)'/%3E%3Cellipse cx='32' cy='35' rx='27' ry='10.5' fill='none' stroke='%23FFD166' stroke-opacity='0.38' stroke-width='1.4' transform='rotate(-16 32 35)'/%3E%3Ccircle cx='12' cy='15' r='1.5' fill='%23FFE8B0'/%3E%3Ccircle cx='55' cy='10' r='1' fill='%23FFFFFF' opacity='0.7'/%3E%3Ccircle cx='52' cy='50' r='1.2' fill='%23FFE8B0' opacity='0.85'/%3E%3Ccircle cx='13' cy='52' r='0.9' fill='%23FFFFFF' opacity='0.5'/%3E%3Cpath d='M47 14 L48.3 17.7 L52 19 L48.3 20.3 L47 24 L45.7 20.3 L42 19 L45.7 17.7 Z' fill='%23FFD166'/%3E%3Ctext x='32' y='44' font-family='system-ui,-apple-system,Arial,sans-serif' font-size='22' font-weight='800' text-anchor='middle' fill='url(%23gold)'%3EMN%3C/text%3E%3C/svg%3E">
 <title>Maxime NDACLEU | Data Analyst · BI Analyst</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <script>
 (function () {
     var t = localStorage.getItem('theme');
@@ -111,7 +108,7 @@ html[data-theme="dark"] .hero-role, html[data-theme="dark"] .section-tag { color
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.6;
     color: var(--gray-900);
     background: var(--white);
@@ -119,9 +116,6 @@ body {
     transition: background 0.4s ease, color 0.4s ease;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-}
-.hero-name, .hero-tagline, .section-title, .project-header h3, .about-card h3, .stat-value, .logo, .btn {
-    font-family: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 .hero-name, .hero-tagline, .section-title, .project-header h3, .about-card h3 {
     letter-spacing: -0.015em;
@@ -352,7 +346,6 @@ html[data-theme="dark"] .stat-value { color: var(--teal-400); }
     position: absolute;
     top: 1.15rem;
     right: 1.35rem;
-    font-family: "Sora", system-ui, sans-serif;
     font-size: 2.3rem;
     font-weight: 800;
     line-height: 1;
@@ -662,41 +655,35 @@ html[data-theme="dark"] .btn-show-more:hover {
     border-color: var(--teal-400);
     box-shadow: 0 10px 24px rgba(0,0,0,0.08);
 }
-.tile-icon {
+.tile-badge-logo {
     width: 44px;
     height: 44px;
     flex-shrink: 0;
     border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid rgba(18, 38, 36, 0.08);
+    box-shadow: 0 2px 6px rgba(18, 38, 36, 0.08);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: var(--transition);
 }
-.credential-tile:hover .tile-icon {
-    transform: scale(1.08);
+html[data-theme="dark"] .tile-badge-logo {
+    background: #f6f9fa;
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
-.tile-icon svg {
-    width: 24px;
-    height: 24px;
-}
-.icon-certified { background: rgba(14, 165, 233, 0.12); color: #0284c7; }
-html[data-theme="dark"] .icon-certified { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
-.icon-applied { background: rgba(20, 184, 166, 0.12); color: var(--teal-600); }
-html[data-theme="dark"] .icon-applied { background: rgba(45, 212, 191, 0.18); color: #2dd4bf; }
-.icon-pro { background: rgba(245, 158, 11, 0.15); color: var(--yellow-700); }
-html[data-theme="dark"] .icon-pro { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
-.icon-google { background: rgba(66, 133, 244, 0.12); color: #4285f4; }
-html[data-theme="dark"] .icon-google { background: rgba(138, 180, 248, 0.16); color: #8ab4f8; }
-.icon-databricks { background: rgba(255, 54, 33, 0.12); color: #ff3621; }
-html[data-theme="dark"] .icon-databricks { background: rgba(255, 84, 67, 0.18); color: #ff5443; }
-.tile-icon .brand {
+.credential-tile:hover .tile-badge-logo { transform: scale(1.08); }
+.tile-badge-logo img,
+.tile-badge-logo svg {
+    width: 28px;
+    height: 28px;
     display: block;
-    width: 24px;
-    height: 24px;
-    background: currentColor;
-    -webkit-mask: var(--src) center / contain no-repeat;
-    mask: var(--src) center / contain no-repeat;
+    object-fit: contain;
 }
+.tile-badge-logo.g svg { width: 26px; height: 26px; }
+.tile-badge-logo.databricks { color: #ff3621; }
+html[data-theme="dark"] .tile-badge-logo.databricks { color: #ff5443; }
 .badge-google { color: #4285f4; }
 html[data-theme="dark"] .badge-google { color: #8ab4f8; }
 .badge-databricks { color: #ff3621; }
@@ -828,7 +815,7 @@ html[data-theme="dark"] .form-field textarea:focus {
     height: 1px;
     overflow: hidden;
 }
-.form-captcha-note { margin: 0; font-size: 0.8125rem; color: var(--gray-500); line-height: 1.55; }
+.form-captcha-note { margin: 0; font-size: 0.8125rem; color: var(--gray-500); line-height: 1.55; text-align: center; }
 .contact-submit { align-self: flex-start; }
 .form-powered {
     margin: 0.15rem 0 0;
@@ -1113,7 +1100,7 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
     padding-bottom: 1.4rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
-.footer-brand { display: flex; align-items: center; gap: 0.65rem; color: #fff; text-decoration: none; font-family: "Sora", system-ui, sans-serif; font-weight: 700; font-size: 1rem; }
+.footer-brand { display: flex; align-items: center; gap: 0.65rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem; }
 .footer-nav { display: flex; gap: 1.4rem; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
 .footer-nav a { color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: var(--transition); }
 .footer-nav a:hover { color: var(--yellow-400); }
@@ -1528,8 +1515,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
         <div class="credentials-grid" id="credentialsGrid">
             <!-- Microsoft Certified (5) -->
             <a class="credential-tile fade-in" data-category="certified" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/DE5F42444ABEF86?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-certified" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-ms-fundamentals.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1544,8 +1531,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="certified" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/E93EA3371F6A5C1F?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-certified" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-ms-fundamentals.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1560,8 +1547,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="certified" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/152F0BEFD4F529DB?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-certified" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-ms-fundamentals.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1576,8 +1563,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="certified" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/8B277E21E3B19A40?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-certified" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-ms-fundamentals.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1592,8 +1579,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="certified" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/1955BB776A559952?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-certified" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-ms-fundamentals.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1609,8 +1596,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
 
             <!-- Microsoft Pro Badge (1) -->
             <a class="credential-tile fade-in" data-category="pro" href="https://www.credly.com/badges/a37cb56f-5518-4517-8f5d-7efde250d128/public_url" target="_blank" rel="noopener">
-                <div class="tile-icon icon-pro" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12,2 21,7.2 21,16.8 12,22 3,16.8 3,7.2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-github-copilot.png" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1626,8 +1613,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
 
             <!-- Microsoft Applied Skills (19) -->
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/243DFDF8FE409476?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1642,8 +1629,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/6AA03AD7E5E73E94?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1658,8 +1645,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/527205752C3451BF?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1674,8 +1661,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/A6033CF16EE15AB6?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1690,8 +1677,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/B4327D485D2B4ECA?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1706,8 +1693,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/F3190484DD771713?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1722,8 +1709,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/DE5FCE12E79EBDEE?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1738,8 +1725,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/7BA12679E805926A?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1754,8 +1741,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/DD3F74A1032245FB?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1770,8 +1757,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/BDD08DB15026EE57?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1786,8 +1773,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/F9FD65FA6C51A769?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1802,8 +1789,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/B615153A1534B285?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1818,8 +1805,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/6197AF257BE36D5B?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1834,8 +1821,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/78F22BE9DC1D8967?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1850,8 +1837,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/D03D4DA0703BF981?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1866,8 +1853,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/78DCFCB3138B1B4D?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1882,8 +1869,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/48DF719E9A59D972?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1898,8 +1885,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/954506F415284B2C?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1914,8 +1901,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="applied" href="https://learn.microsoft.com/api/credentials/share/en-us/MaximeNdacleu-3447/1A81505B78D02CD1?sharingId=34F19E8BC9A183B8" target="_blank" rel="noopener">
-                <div class="tile-icon icon-applied" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-applied-skills.svg" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1931,8 +1918,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
 
             <!-- Google (1) -->
             <a class="credential-tile fade-in" data-category="google" href="https://www.credential.net/678a847e-f5a0-4c07-b195-5d35831bdc23" target="_blank" rel="noopener">
-                <div class="tile-icon icon-google" aria-hidden="true">
-                    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Google</title><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+                <div class="tile-badge-logo g" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#fff" d="M44.59 4.21a63.28 63.28 0 004.33 120.9 67.6 67.6 0 0032.36.35 57.13 57.13 0 0025.9-13.46 57.44 57.44 0 0016-26.26 74.33 74.33 0 001.61-33.58H65.27v24.69h34.47a29.72 29.72 0 01-12.66 19.52 36.16 36.16 0 01-13.93 5.5 41.29 41.29 0 01-15.1 0A37.16 37.16 0 0144 95.74a39.3 39.3 0 01-14.5-19.42 38.31 38.31 0 010-24.63 39.25 39.25 0 019.18-14.91A37.17 37.17 0 0176.13 27a34.28 34.28 0 0113.64 8q5.83-5.8 11.64-11.63c2-2.09 4.18-4.08 6.15-6.22A61.22 61.22 0 0087.2 4.59a64 64 0 00-42.61-.38z"/><path fill="#e33629" d="M44.59 4.21a64 64 0 0142.61.37 61.22 61.22 0 0120.35 12.62c-2 2.14-4.11 4.14-6.15 6.22Q95.58 29.23 89.77 35a34.28 34.28 0 00-13.64-8 37.17 37.17 0 00-37.46 9.74 39.25 39.25 0 00-9.18 14.91L8.76 35.6A63.53 63.53 0 0144.59 4.21z"/><path fill="#f8bd00" d="M3.26 51.5a62.93 62.93 0 015.5-15.9l20.73 16.09a38.31 38.31 0 000 24.63q-10.36 8-20.73 16.08a63.33 63.33 0 01-5.5-40.9z"/><path fill="#587dbd" d="M65.27 52.15h59.52a74.33 74.33 0 01-1.61 33.58 57.44 57.44 0 01-16 26.26c-6.69-5.22-13.41-10.4-20.1-15.62a29.72 29.72 0 0012.66-19.54H65.27c-.01-8.22 0-16.45 0-24.68z"/><path fill="#319f43" d="M8.75 92.4q10.37-8 20.73-16.08A39.3 39.3 0 0044 95.74a37.16 37.16 0 0014.08 6.08 41.29 41.29 0 0015.1 0 36.16 36.16 0 0013.93-5.5c6.69 5.22 13.41 10.4 20.1 15.62a57.13 57.13 0 01-25.9 13.47 67.6 67.6 0 01-32.36-.35 63 63 0 01-23-11.59A63.73 63.73 0 018.75 92.4z"/></svg>
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1948,7 +1935,7 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
 
             <!-- Databricks (2) -->
             <a class="credential-tile fade-in" data-category="databricks" href="https://www.credential.net/d79e04f6-b7f7-4247-856d-b1cdbbb2739f#acc.UwEob1V7" target="_blank" rel="noopener">
-                <div class="tile-icon icon-databricks" aria-hidden="true">
+                <div class="tile-badge-logo databricks" aria-hidden="true">
                     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Databricks</title><path fill="currentColor" d="M.95 14.184L12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z"/></svg>
                 </div>
                 <div class="tile-content">
@@ -1964,7 +1951,7 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="databricks" href="https://www.credential.net/8665178f-3384-4015-94b7-6089d4ba4646#acc.6PFbjG1B" target="_blank" rel="noopener">
-                <div class="tile-icon icon-databricks" aria-hidden="true">
+                <div class="tile-badge-logo databricks" aria-hidden="true">
                     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Databricks</title><path fill="currentColor" d="M.95 14.184L12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z"/></svg>
                 </div>
                 <div class="tile-content">
@@ -1981,8 +1968,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
 
             <!-- Pearson / Certiport (4) -->
             <a class="credential-tile fade-in" data-category="pearson" href="https://www.credly.com/badges/315aaf76-e8a6-4949-8cd8-b0bd75ea61dc" target="_blank" rel="noopener">
-                <div class="tile-icon" style="background:rgba(0,102,204,0.12);color:#0066cc" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-technical-support.png" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -1997,8 +1984,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="pearson" href="https://www.credly.com/badges/e3be95e9-c3e6-4254-8152-b07cd0c3d48b/public_url" target="_blank" rel="noopener">
-                <div class="tile-icon" style="background:rgba(0,102,204,0.12);color:#0066cc" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-pearson-itspecialist.png" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -2013,8 +2000,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="pearson" href="https://www.credly.com/badges/6db89d5c-6cf4-4ad2-8b1e-dbf7c7fd8a08/public_url" target="_blank" rel="noopener">
-                <div class="tile-icon" style="background:rgba(0,102,204,0.12);color:#0066cc" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-pearson-itspecialist.png" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
@@ -2029,8 +2016,8 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
             </a>
 
             <a class="credential-tile fade-in" data-category="pearson" href="https://www.credly.com/badges/dc87857f-7d7c-43f6-9f1d-fd30202a22f7/public_url" target="_blank" rel="noopener">
-                <div class="tile-icon" style="background:rgba(0,102,204,0.12);color:#0066cc" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div class="tile-badge-logo" aria-hidden="true">
+                    <img src="images/badge-pearson-itspecialist.png" alt="" width="28" height="28" loading="lazy" decoding="async">
                 </div>
                 <div class="tile-content">
                     <div class="tile-meta">
