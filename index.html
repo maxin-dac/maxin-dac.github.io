@@ -306,19 +306,6 @@ html[data-theme="dark"] .stat-value { color: var(--teal-400); }
     box-shadow: var(--shadow);
     transition: var(--transition);
 }
-.card-num {
-    position: absolute;
-    top: 1.15rem;
-    right: 1.35rem;
-    font-size: 2.3rem;
-    font-weight: 800;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1.3px rgba(36, 127, 130, 0.32);
-    opacity: 0.9;
-    pointer-events: none;
-}
-html[data-theme="dark"] .card-num { -webkit-text-stroke-color: rgba(114, 196, 185, 0.30); }
 .about-card:hover { transform: translateY(-5px); box-shadow: var(--card-hover-shadow); border-color: var(--card-hover-border); }
 .card-icon { width: 64px; height: 64px; background: linear-gradient(135deg, var(--yellow-100), var(--coral-50)); border: 1px solid var(--yellow-200); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: var(--yellow-700); }
 html[data-theme="dark"] .card-icon { background: linear-gradient(135deg, var(--yellow-100), rgba(240, 154, 131, 0.08)); color: var(--yellow-400); border-color: var(--yellow-200); }
@@ -1020,7 +1007,7 @@ html[data-theme="dark"] .credential-tile::before {
 .about-card:hover::before,
 .project-card:hover::before,
 .credential-tile:hover::before { opacity: 1; }
-.about-card > *:not(.card-num), .project-card > *, .credential-tile > * { position: relative; z-index: 1; }
+.about-card > *, .project-card > *, .credential-tile > * { position: relative; z-index: 1; }
 
 /* ===== Swap d'onglets : fondu des grilles ===== */
 .tab-swap { animation: tabSwap 0.32s ease both; }
@@ -1089,6 +1076,68 @@ html[data-theme="light"] .footer-link:hover { color: var(--yellow-800); }
 /* ===== Icône thème : rotation au clic ===== */
 .theme-toggle svg { transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .theme-toggle:active svg { transform: rotate(150deg); }
+
+/* ===== Bloc Power BI : rapports téléchargeables ===== */
+.powerbi-block { margin-top: 4rem; }
+.powerbi-header { max-width: 780px; margin: 0 0 2rem; padding-top: 2rem; border-top: 1px solid var(--border-subtle); }
+.powerbi-title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.65rem; }
+.powerbi-title::before { content: ''; flex-shrink: 0; width: 4px; height: 1.15em; border-radius: 999px; background: linear-gradient(180deg, var(--yellow-400), var(--teal-400)); }
+.powerbi-intro { color: var(--gray-600); font-size: 0.9375rem; line-height: 1.7; }
+.powerbi-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.powerbi-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    padding: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 2px rgba(18, 38, 36, 0.05), 0 14px 30px -18px rgba(18, 38, 36, 0.28);
+    transition: var(--transition);
+}
+.powerbi-item:hover { border-color: var(--card-hover-border); box-shadow: var(--card-hover-shadow); }
+html[data-theme="dark"] .powerbi-item { border-color: rgba(114, 196, 185, 0.22); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 34px -22px rgba(0, 0, 0, 0.8); }
+.powerbi-shot {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: linear-gradient(135deg, var(--teal-100), var(--yellow-100) 70%, var(--coral-100));
+}
+.powerbi-shot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.powerbi-details { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.powerbi-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; width: 100%; }
+.powerbi-name { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.powerbi-desc { color: var(--gray-600); line-height: 1.65; font-size: 0.9375rem; }
+.powerbi-details .project-tags { margin-bottom: 0; }
+.powerbi-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: var(--teal-600);
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+.powerbi-download:hover { background: var(--teal-700); transform: translateY(-2px); box-shadow: var(--shadow); }
+html[data-theme="dark"] .powerbi-download { background: var(--teal-500); color: #06282A; }
+html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
+@media (max-width: 860px) {
+    .powerbi-item { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.25rem; }
+}
+@media (max-width: 768px) {
+    .powerbi-block { margin-top: 3.5rem; }
+}
 </style>
 </head>
 <body>
@@ -1199,25 +1248,21 @@ html[data-theme="light"] .footer-link:hover { color: var(--yellow-800); }
         <div class="about-content fade-in">
             <div class="about-grid">
                 <div class="about-card">
-                    <span class="card-num" aria-hidden="true">01</span>
                     <div class="card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M14 2H6C5.47 2 4.96 2.21 4.59 2.59C4.21 2.96 4 3.47 4 4V20C4 20.53 4.21 21.04 4.59 21.41C4.96 21.79 5.47 22 6 22H18C18.53 22 19.04 21.79 19.41 21.41C19.79 21.04 20 20.53 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                     <h3 data-i18n="a1_t">La méthode du juriste</h3>
                     <p data-i18n="a1_p">Qualifier les faits, croiser les sources, peser le pour et le contre : cette méthodologie issue du droit public structure l'ensemble de mes travaux. Elle me permet de produire des conclusions fiables, impartiales et parfaitement alignées avec la conformité et les normes légales.</p>
                 </div>
                 <div class="about-card">
-                    <span class="card-num" aria-hidden="true">02</span>
                     <div class="card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22Z" stroke="currentColor" stroke-width="2"/><path d="M2 12H22" stroke="currentColor" stroke-width="2"/><path d="M12 2C14.5 4.74 15.92 8.29 16 12C15.92 15.71 14.5 19.26 12 22C9.5 19.26 8.08 15.71 8 12C8.08 8.29 9.5 4.74 12 2Z" stroke="currentColor" stroke-width="2"/></svg></div>
                     <h3 data-i18n="a2_t">Intelligence économique</h3>
                     <p data-i18n="a2_p">De l'expression des besoins à la protection du patrimoine informationnel, je pilote la collecte, le traitement, l'analyse et la dataviz. Mon objectif : transformer la donnée brute en livrables stratégiques directement actionnables pour les décideurs.</p>
                 </div>
                 <div class="about-card">
-                    <span class="card-num" aria-hidden="true">03</span>
                     <div class="card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="6" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="12" cy="12" r="2.6"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7l3 3.2M7 17l3-3.2M14.5 10.2L17 7M14.5 13.8L17 17"/><path d="M12 9.4V5.5M12 14.6v3.9" opacity="0.55"/></svg></div>
                     <h3 data-i18n="a3_t">Intelligence artificielle</h3>
                     <p data-i18n="a3_p">Formé aux bases du Machine Learning et du Deep Learning, j'applique l'IA à l'automatisation de workflows et au développement d'agents intelligents. En constante veille et pratique, je conçois et déploie des solutions IA de bout en bout pour optimiser la performance opérationnelle.</p>
                 </div>
                 <div class="about-card">
-                    <span class="card-num" aria-hidden="true">04</span>
                     <div class="card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h.01M7 11h.01M10 8h7M10 11h5"/></svg></div>
                     <h3 data-i18n="a4_t">Support informatique</h3>
                     <p data-i18n="a4_p">Titulaire également d'un Diplôme de Qualification Professionnelle en Maintenance Informatique (mention Très Bien), complété par des certifications en support IT et cloud, je m'appuie sur une solide expérience terrain. De l'installation au diagnostic en passant par la virtualisation et l'IAM, je veille à la disponibilité, l'intégrité et la sécurité des infrastructures.</p>
@@ -1312,6 +1357,43 @@ html[data-theme="light"] .footer-link:hover { color: var(--yellow-800); }
                     </div>
                 </div>
             </article>
+        </div>
+
+        <div class="powerbi-block" id="powerbi">
+            <div class="powerbi-header fade-in">
+                <h3 class="powerbi-title" data-i18n="pbi_title">Tableaux de bord Power BI</h3>
+                <p class="powerbi-intro" data-i18n="pbi_intro">Certains projets se prolongent effectivement en rapports Power BI interactifs. Modélisés dans Power BI Desktop (Power Query, DAX), ils sont téléchargeables au format .pbix pour être explorés librement. Les captures ci-dessous en donnent un aperçu.</p>
+            </div>
+            <div class="powerbi-list">
+                <article class="powerbi-item fade-in">
+                    <div class="powerbi-shot">
+                        <img src="powerbi/screenshots/Global_Economic_Intelligence_Dashboard.png" alt="Aperçu du dashboard Power BI Global Economic Intelligence Dashboard" width="974" height="544" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                    </div>
+                    <div class="powerbi-details">
+                        <div class="powerbi-head">
+                            <h4 class="powerbi-name">Global Economic Intelligence Dashboard</h4>
+                            <span class="project-year">2026</span>
+                        </div>
+                        <p class="powerbi-desc" data-i18n="pbi_p1_desc">Version Power BI du tableau de bord d'intelligence économique mondiale : lecture PESTEL de 217 pays à travers 58 indicateurs de la Banque Mondiale, organisée en 6 vues coordonnées.</p>
+                        <div class="project-tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span></div>
+                        <a href="powerbi/pbix_files/Global_Economic_Intelligence_Dashboard.pbix" download class="powerbi-download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="pbi_download">Télécharger le .pbix</span></a>
+                    </div>
+                </article>
+                <article class="powerbi-item fade-in">
+                    <div class="powerbi-shot">
+                        <img src="powerbi/screenshots/co2_atlas.png" alt="Aperçu du dashboard Power BI CO2 Atlas" width="975" height="543" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                    </div>
+                    <div class="powerbi-details">
+                        <div class="powerbi-head">
+                            <h4 class="powerbi-name">CO2 Atlas</h4>
+                            <span class="project-year">2026</span>
+                        </div>
+                        <p class="powerbi-desc" data-i18n="pbi_p2_desc">Version Power BI du CO2 Atlas : évolution des émissions mondiales de CO2 fossile (1750–2025) et du réchauffement climatique (1850–2025), avec 223 pays et territoires et des vues interactives par pays et par année.</p>
+                        <div class="project-tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span></div>
+                        <a href="powerbi/pbix_files/co2_Atlas.pbix" download class="powerbi-download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="pbi_download">Télécharger le .pbix</span></a>
+                    </div>
+                </article>
+            </div>
         </div>
 
     </div>
@@ -2137,6 +2219,11 @@ const I18N = {
         p4_d: "Tableau de bord analytique bilingue d\u00e9di\u00e9 \u00e0 l\u2019\u00e9volution des \u00e9missions mondiales de CO2 fossile (1750\u20132025) et au r\u00e9chauffement climatique (1850\u20132025). Interface bilingue \ud83c\uddeb\ud83c\uddf7/\ud83c\uddec\ud83c\udde7, 223 pays et territoires, 7 vues interactives et jumeau Power BI.",
         p4_f1: "223 pays \u00b7 s\u00e9ries 1750\u20132025", p4_f2: "7 vues interactives \u00b7 exports CSV", p4_f3: "Sources OWID \u00b7 HadCRUT5 \u00b7 NOAA \u00b7 CRU",
         lnk_code: "Code source",
+        pbi_title: "Tableaux de bord Power BI",
+        pbi_intro: "Certains projets se prolongent effectivement en rapports Power BI interactifs. Modélisés dans Power BI Desktop (Power Query, DAX), ils sont téléchargeables au format .pbix pour être explorés librement. Les captures ci-dessous en donnent un aperçu.",
+        pbi_download: "Télécharger le .pbix",
+        pbi_p1_desc: "Version Power BI du tableau de bord d'intelligence économique mondiale : lecture PESTEL de 217 pays à travers 58 indicateurs de la Banque Mondiale, organisée en 6 vues coordonnées.",
+        pbi_p2_desc: "Version Power BI du CO2 Atlas : évolution des émissions mondiales de CO2 fossile (1750–2025) et du réchauffement climatique (1850–2025), avec 223 pays et territoires et des vues interactives par pays et par année.",
                 skills_tag: "Compétences", skills_title: "Stack technique & outils",
         skills_sub: "Une sélection de technologies sur lesquelles j'ai la main.",
         sk_python: "Analyse de données, IA, automatisation", sk_jupyter: "Exploration de données, visualisation, notebooks interactifs",
@@ -2235,6 +2322,11 @@ const I18N = {
         p4_d: "A bilingual analytical dashboard tracking global fossil CO2 emissions (1750\u20132025) and climate warming (1850\u20132025). Bilingual interface \ud83c\uddeb\ud83c\uddf7/\ud83c\uddec\ud83c\udde7, 223 countries and territories, 7 interactive views, CSV exports and a Power BI twin.",
         p4_f1: "223 countries \u00b7 series 1750\u20132025", p4_f2: "7 interactive views \u00b7 CSV exports", p4_f3: "OWID \u00b7 HadCRUT5 \u00b7 NOAA \u00b7 CRU sources",
         lnk_code: "Source code",
+        pbi_title: "Power BI dashboards",
+        pbi_intro: "Some projects extend into interactive Power BI reports. Modelled in Power BI Desktop (Power Query, DAX), they can be downloaded as .pbix files for free exploration. The screenshots below give a preview.",
+        pbi_download: "Download the .pbix",
+        pbi_p1_desc: "Power BI version of the global economic intelligence dashboard: a PESTEL reading of 217 countries across 58 World Bank indicators, organised into 6 coordinated views.",
+        pbi_p2_desc: "Power BI version of the CO2 Atlas: global fossil CO2 emissions (1750–2025) and climate warming (1850–2025), covering 223 countries and territories with interactive views by country and year.",
                 skills_tag: "Skills", skills_title: "Tech stack & tools",
         skills_sub: "A selection of technologies over which I have control.",
         sk_python: "Data analysis, AI, automation", sk_jupyter: "Data exploration, visualization, interactive notebooks",
