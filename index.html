@@ -61,7 +61,7 @@
     --text-primary: #122624;
     --border-subtle: rgba(36, 127, 130, 0.18);
     --accent-foreground: #171717;
-    --footer-bg: #FFFFFF;
+    --footer-bg: #0C3038;
     --card-bg: rgba(246, 249, 249, 0.9);
     --card-border: rgba(36, 127, 130, 0.16);
     --card-hover-border: var(--yellow-400);
@@ -91,7 +91,7 @@ html[data-theme="dark"] {
     --section-background: linear-gradient(180deg, #071015 0%, #010405 100%);
     --text-primary: #F3F8F5;
     --border-subtle: rgba(114, 196, 185, 0.18);
-    --footer-bg: #000000;
+    --footer-bg: #0C3038;
     --card-bg: rgba(18, 33, 35, 0.7);
     --card-border: rgba(114, 196, 185, 0.14);
     --card-hover-border: var(--yellow-400);
@@ -703,15 +703,6 @@ html[data-theme="dark"] .credential-tile:hover .tile-action {
 }
 
 .contact-content { max-width: 720px; margin: 0 auto; }
-.social-row { display: flex; gap: 2rem; justify-content: center; margin-bottom: 2.5rem; flex-wrap: wrap; }
-.social-col { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
-.social-btn { width: 72px; height: 72px; border-radius: 50%; background: var(--white); border: 2px solid var(--yellow-300); display: flex; align-items: center; justify-content: center; transition: var(--transition); box-shadow: var(--shadow); position: relative; overflow: hidden; color: var(--yellow-700); }
-.social-btn svg { width: 32px; height: 32px; position: relative; z-index: 2; }
-.social-btn::before { content: ''; position: absolute; inset: 0; background: var(--yellow-600); transform: scale(0); border-radius: 50%; transition: var(--transition); }
-.social-btn:hover { transform: translateY(-6px) scale(1.05); box-shadow: var(--shadow-xl); border-color: var(--yellow-600); color: #171717; }
-.social-btn:hover::before { transform: scale(1); }
-.social-label { font-size: 0.875rem; font-weight: 600; color: var(--gray-700); }
-.contact-note { color: var(--gray-600); font-size: 0.9375rem; line-height: 1.7; margin-bottom: 2rem; text-align: center; }
 .contact-form {
     position: relative;
     display: flex;
@@ -782,7 +773,7 @@ html[data-theme="dark"] .form-field textarea:focus {
 html[data-theme="dark"] .form-powered a { color: var(--teal-500); }
 .form-powered a:hover { text-decoration: underline; }
 
-.footer { background: var(--footer-bg); color: var(--white); padding: 2rem 0; }
+.footer { background: var(--footer-bg); color: #fff; padding: 2rem 0; }
 .footer-link { color: var(--yellow-400); text-decoration: none; font-size: 0.875rem; font-weight: 600; transition: var(--transition); }
 .footer-link:hover { color: var(--yellow-300); }
 
@@ -798,7 +789,6 @@ html[data-theme="dark"] .form-powered a { color: var(--teal-500); }
     .hero-stats { justify-content: center; }
     .hero-cta { justify-content: center; }
     .hero-image { order: -1; }
-    .social-row { justify-content: center; }
 }
 @media (max-width: 768px) {
     .mobile-menu-toggle { display: flex; }
@@ -807,10 +797,6 @@ html[data-theme="dark"] .form-powered a { color: var(--teal-500); }
     .section { padding: 4rem 0; }
     .projects-grid { grid-template-columns: 1fr; }
     .credentials-grid { grid-template-columns: 1fr; }
-    .social-row { gap: 1rem; margin-bottom: 2rem; }
-    .social-btn { width: 56px; height: 56px; }
-    .social-btn svg { width: 24px; height: 24px; }
-    .social-label { font-size: 0.75rem; white-space: nowrap; }
     .skill-tile,
     .credential-tile {
         backdrop-filter: none;
@@ -832,22 +818,7 @@ html[data-theme="dark"] .form-powered a { color: var(--teal-500); }
     .stat-label { font-size: 0.72rem; white-space: normal; }
     .profile-frame { width: 250px; height: 250px; }
     .logo-text { display: none; }
-    .social-row { gap: 0.5rem; }
-    .social-btn { width: 46px; height: 46px; }
-    .social-btn svg { width: 20px; height: 20px; }
-    .social-label { font-size: 0.6875rem; }
     .contact-submit { width: 100%; justify-content: center; }
-}
-@media (min-width: 900px) {
-    .contact-content {
-        max-width: 1080px;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-        gap: 3.5rem;
-        align-items: center;
-    }
-    .social-row { justify-content: flex-start; margin-bottom: 2rem; }
-    .contact-note { text-align: left; margin-bottom: 0; }
 }
 
 html { scroll-padding-top: 5rem; }
@@ -1025,18 +996,8 @@ html[data-theme="dark"] .wheel { background: var(--gray-400); }
 html[data-theme="dark"] .btn-secondary { border-color: var(--gray-400); color: var(--gray-800); background: rgba(16, 34, 37, 0.55); }
 html[data-theme="dark"] .btn-secondary:hover { color: var(--yellow-400); border-color: var(--yellow-500); }
 
-/* ===== Contact : identité de marque au survol ===== */
-.social-btn.li { --social: #0A66C2; }
-.social-btn.gh { --social: #171515; }
-.social-btn.gr { --social: #1E8AFF; }
-.social-btn::before { background: var(--social, var(--yellow-600)); }
-.social-btn:hover { border-color: var(--social, var(--yellow-600)); color: #ffffff; }
-html[data-theme="dark"] .social-btn.gh { --social: #f0f6fc; }
-html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
-.contact-aside { padding: 0; }
-
 /* ===== Footer enrichi ===== */
-.footer { padding: 2.75rem 0 2rem; position: relative; }
+.footer { padding: 2.5rem 0 1.75rem; position: relative; }
 .footer::before {
     content: '';
     position: absolute;
@@ -1051,27 +1012,25 @@ html[data-theme="dark"] .social-btn.gh:hover { color: #171515; }
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1.25rem;
-    padding-bottom: 1.4rem;
+    padding-bottom: 1.25rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
-.footer-brand { display: flex; align-items: center; gap: 0.65rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem; }
-.footer-nav { display: flex; gap: 1.4rem; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
-.footer-nav a { color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: var(--transition); }
+.footer-brand { display: flex; align-items: center; gap: 0.65rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9375rem; }
+.footer-menu { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; margin-left: auto; }
+.footer-nav { display: flex; gap: 1.1rem; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+.footer-nav a { color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.8125rem; font-weight: 500; transition: var(--transition); }
 .footer-nav a:hover { color: var(--yellow-400); }
-.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding-top: 1.2rem; }
-.footer-bottom p { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.55); margin: 0; }
-/* ===== Footer clair (blanc pur) ===== */
-html[data-theme="light"] .footer { color: var(--gray-900); }
-html[data-theme="light"] .footer::before { opacity: 0.8; }
-html[data-theme="light"] .footer-top { border-bottom-color: rgba(18, 38, 36, 0.12); }
-html[data-theme="light"] .footer-brand { color: var(--gray-900); }
-html[data-theme="light"] .footer-nav a { color: var(--gray-600); }
-html[data-theme="light"] .footer-nav a:hover { color: var(--yellow-700); }
-html[data-theme="light"] .footer-bottom p { color: var(--gray-500); }
-html[data-theme="light"] .footer-link { color: var(--yellow-700); }
-html[data-theme="light"] .footer-link:hover { color: var(--yellow-800); }
+.footer-social { display: flex; align-items: center; gap: 0.9rem; list-style: none; padding: 0 0 0 1.4rem; margin: 0; border-left: 1px solid rgba(255, 255, 255, 0.16); }
+.footer-social a { display: inline-flex; align-items: center; gap: 0.4rem; color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 0.8125rem; font-weight: 500; transition: var(--transition); }
+.footer-social a:hover { color: var(--yellow-400); }
+.footer-social svg { width: 14px; height: 14px; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; }
+.footer-bottom p { font-size: 0.75rem; color: rgba(255, 255, 255, 0.55); margin: 0; }
+.footer-bottom .footer-link { font-size: 0.75rem; font-weight: 500; }
 @media (max-width: 768px) {
     .footer-top { flex-direction: column; align-items: flex-start; }
+    .footer-menu { margin-left: 0; gap: 1rem; }
+    .footer-social { border-left: 0; padding-left: 0; }
     .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
 
@@ -2147,32 +2106,9 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
         <div class="section-header fade-in">
             <span class="section-tag" data-i18n="contact_tag">Contact</span>
             <h2 class="section-title" data-i18n="contact_title">Travaillons ensemble</h2>
-            <p class="section-subtitle" data-i18n="contact_sub">Un projet en tête ? Une opportunité à discuter ? Je suis à votre entière disposition.</p>
+            <p class="section-subtitle" data-i18n="contact_sub">Ouvert aux opportunités de Data Analyst / BI Analyst / Études de marché. Également disponible pour des postes en support informatique.</p>
         </div>
         <div class="contact-content fade-in">
-            <div class="contact-aside">
-            <div class="social-row">
-                <div class="social-col">
-                    <a class="social-btn li" href="https://www.linkedin.com/in/maximendacleu" target="_blank" rel="noopener" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
-                    </a>
-                    <span class="social-label">LinkedIn</span>
-                </div>
-                <div class="social-col">
-                    <a class="social-btn gh" href="https://github.com/maxin-dac" target="_blank" rel="noopener" aria-label="GitHub">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                    </a>
-                    <span class="social-label">GitHub</span>
-                </div>
-                <div class="social-col">
-                    <a class="social-btn gr" href="https://gravatar.com/maximendacleu" target="_blank" rel="noopener" aria-label="Gravatar">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-1.326 0-2.4 1.074-2.4 2.4v8.4c0 1.324 1.074 2.398 2.4 2.398s2.4-1.074 2.4-2.398V5.21c2.795.99 4.799 3.654 4.799 6.789 0 3.975-3.225 7.199-7.199 7.199S4.801 15.975 4.801 12c0-1.989.805-3.789 2.108-5.091.938-.938.938-2.458 0-3.396s-2.458-.938-3.396 0C1.344 5.686 0 8.686 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12S18.627 0 12 0"/></svg>
-                    </a>
-                    <span class="social-label">Gravatar</span>
-                </div>
-            </div>
-            <p class="contact-note" data-i18n="contact_note">Ouvert aux opportunités de Data Analyst / BI Analyst / Études de marché. Également disponible pour des postes en support informatique.</p>
-            </div>
             <div class="contact-main">
             <p class="form-success" id="formSuccess" hidden data-i18n="form_success">Message envoyé. Merci, je vous réponds dès que possible.</p>
             <form class="contact-form" id="contactForm" action="https://formspree.io/f/mwlkvyla" method="POST" accept-charset="UTF-8">
@@ -2223,17 +2159,24 @@ html[data-theme="dark"] .powerbi-download:hover { background: var(--teal-400); }
                 </svg>
                 <span>Maxime NDACLEU</span>
             </a>
-            <ul class="footer-nav">
-                <li><a href="#about" data-i18n="nav_about">À propos</a></li>
-                <li><a href="#projects" data-i18n="nav_projects">Projets</a></li>
-                <li><a href="#skills" data-i18n="nav_skills">Compétences</a></li>
-                <li><a href="#certifications" data-i18n="nav_certs">Apprentissage &amp; pratique</a></li>
-                <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-            </ul>
-            <a href="#home" class="footer-link" data-i18n="footer_top">Haut de page</a>
+            <div class="footer-menu">
+                <ul class="footer-nav">
+                    <li><a href="#about" data-i18n="nav_about">À propos</a></li>
+                    <li><a href="#projects" data-i18n="nav_projects">Projets</a></li>
+                    <li><a href="#skills" data-i18n="nav_skills">Compétences</a></li>
+                    <li><a href="#certifications" data-i18n="nav_certs">Apprentissage &amp; pratique</a></li>
+                    <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+                <ul class="footer-social">
+                    <li><a href="https://www.linkedin.com/in/maximendacleu" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg><span>LinkedIn</span></a></li>
+                    <li><a href="https://github.com/maxin-dac" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
+                    <li><a href="https://gravatar.com/maximendacleu" target="_blank" rel="noopener" aria-label="Gravatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-1.326 0-2.4 1.074-2.4 2.4v8.4c0 1.324 1.074 2.398 2.4 2.398s2.4-1.074 2.4-2.398V5.21c2.795.99 4.799 3.654 4.799 6.789 0 3.975-3.225 7.199-7.199 7.199S4.801 15.975 4.801 12c0-1.989.805-3.789 2.108-5.091.938-.938.938-2.458 0-3.396s-2.458-.938-3.396 0C1.344 5.686 0 8.686 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12S18.627 0 12 0"/></svg><span>Gravatar</span></a></li>
+                </ul>
+            </div>
         </div>
         <div class="footer-bottom">
             <p data-i18n="footer_r">© 2026 Maxime NDACLEU. Tous droits réservés.</p>
+            <a href="#home" class="footer-link" data-i18n="footer_top">Haut de page</a>
         </div>
     </div>
 </footer>
@@ -2337,8 +2280,7 @@ const I18N = {
         c4_n2: "IT Specialist - Device Configuration & Management",
         c4_n3: "IT Specialist - Networking",
         contact_tag: "Contact", contact_title: "Travaillons ensemble",
-        contact_sub: "Un projet en tête ? Une opportunité à discuter ? Je suis à votre entière disposition.",
-        contact_note: "Ouvert aux opportunités de Data Analyst / BI Analyst / Études de marché. Également disponible pour des postes en support informatique.",
+        contact_sub: "Ouvert aux opportunités de Data Analyst / BI Analyst / Études de marché. Également disponible pour des postes en support informatique.",
         form_name: "Nom", form_name_ph: "Votre nom",
         form_email: "Email", form_email_ph: "vous@exemple.com",
         form_message: "Message", form_message_ph: "Ecrivez votre message",
@@ -2442,8 +2384,7 @@ const I18N = {
         c4_n2: "IT Specialist - Device Configuration & Management",
         c4_n3: "IT Specialist - Networking",
         contact_tag: "Contact", contact_title: "Let's work together",
-        contact_sub: "A project in mind? An opportunity to discuss? I am entirely at your disposal.",
-        contact_note: "Open to Data Analyst / BI Analyst / Market Research opportunities. Also available for IT Support roles.",
+        contact_sub: "Open to Data Analyst / BI Analyst / Market Research opportunities. Also available for IT Support roles.",
         form_name: "Name", form_name_ph: "Your name",
         form_email: "Email", form_email_ph: "you@example.com",
         form_message: "Message", form_message_ph: "Write your message",
@@ -2595,7 +2536,7 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
 /* ===== Reveal unifié : cartes et tuiles (stagger léger) ===== */
-const rvTargets = document.querySelectorAll('.about-card, .skill-tile, .credential-tile, .contact-aside, .contact-main');
+const rvTargets = document.querySelectorAll('.about-card, .skill-tile, .credential-tile, .contact-main');
 rvTargets.forEach(el => { el.classList.remove('fade-in'); el.classList.add('rv'); });
 const rvObserver = new IntersectionObserver((entries) => {
     let i = 0;
