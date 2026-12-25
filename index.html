@@ -220,7 +220,7 @@ html[data-theme="dark"] .spotlight {
 .mobile-menu-toggle { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 0.5rem; }
 .mobile-menu-toggle span { width: 24px; height: 2px; background: var(--gray-900); transition: var(--transition); }
 
-.hero { min-height: 100vh; display: flex; align-items: center; padding-top: 70px; position: relative; }
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 70px 0 7.5rem; position: relative; }
 .hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
 .hero-name { font-size: clamp(2.55rem, 5.4vw, 4.05rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 0.5rem; color: var(--gray-900); }
 .name-accent { background: linear-gradient(115deg, var(--yellow-700) 5%, var(--yellow-500) 55%, #C14F35 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -233,14 +233,26 @@ html[data-theme="dark"] .name-star { color: var(--yellow-400); }
 html[data-theme="dark"] .hero-tagline { color: var(--gray-700); }
 .gradient-text { background: linear-gradient(120deg, var(--teal-600) 0%, var(--yellow-700) 55%, #C14F35 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .hero-description { font-size: 1.0625rem; color: var(--gray-600); margin-bottom: 1.9rem; line-height: 1.75; max-width: 60ch; }
-.hero-stats { display: flex; flex-wrap: wrap; margin-bottom: 1.9rem; }
-.stat { display: flex; flex-direction: column; gap: 0.2rem; }
-.stat + .stat { margin-left: 1.6rem; padding-left: 1.6rem; border-left: 1px solid var(--border-subtle); }
-.stat-value { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--teal-600); font-variant-numeric: tabular-nums; }
-html[data-theme="dark"] .stat-value { color: var(--teal-400); }
-.stat-label { font-size: 0.78rem; font-weight: 600; color: var(--gray-500); white-space: nowrap; }
-@media (min-width: 1025px) { .hero-stats { flex-wrap: nowrap; } }
 .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-social { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; list-style: none; padding: 0; margin: 1.4rem 0 0; }
+.hero-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.8rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--teal-700);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+.hero-social a:hover { background: var(--teal-50); border-color: var(--teal-300); color: var(--teal-700); }
+html[data-theme="dark"] .hero-social a { color: var(--teal-500); }
+html[data-theme="dark"] .hero-social a:hover { background: var(--teal-50); border-color: var(--teal-300); color: var(--teal-500); }
+.hero-social svg { width: 15px; height: 15px; flex-shrink: 0; }
 .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: var(--radius-md); font-family: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; transition: var(--transition); cursor: pointer; border: none; }
 .btn-primary { background: linear-gradient(135deg, var(--yellow-500), var(--yellow-600)); color: #171717; box-shadow: var(--shadow); }
 .btn-primary:hover { background: linear-gradient(135deg, var(--yellow-600), var(--yellow-700)); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
@@ -785,8 +797,8 @@ html[data-theme="dark"] .form-powered a { color: var(--teal-500); }
 @media (max-width: 1024px) {
     .hero-content { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
     .hero-description { margin-left: auto; margin-right: auto; }
-    .hero-stats { justify-content: center; }
     .hero-cta { justify-content: center; }
+    .hero-social { justify-content: center; }
     .hero-image { order: -1; }
 }
 @media (max-width: 768px) {
@@ -811,10 +823,8 @@ html[data-theme="dark"] .form-powered a { color: var(--teal-500); }
     .credentials-grid { grid-template-columns: 1fr; }
     .skill-tabs, .cert-tabs { width: 100%; border-radius: var(--radius-lg); }
     .skill-tab, .cert-tab { flex: 1 1 calc(50% - 0.5rem); justify-content: center; }
-    .hero-stats { flex-wrap: nowrap; }
-    .stat + .stat { margin-left: 1.1rem; padding-left: 1.1rem; }
-    .stat-value { font-size: 1.55rem; }
-    .stat-label { font-size: 0.72rem; white-space: normal; }
+    .hero-social { gap: 0.45rem; }
+    .hero-social a { padding: 0.38rem 0.65rem; font-size: 0.78rem; }
     .profile-frame { width: 250px; height: 250px; }
     .logo-text { display: none; }
     .contact-submit { width: 100%; justify-content: center; }
@@ -1280,24 +1290,15 @@ html.pbi-lightbox-open { overflow: hidden; }
                 <p class="hero-role" data-i18n="hero_badge">Data Analyst · BI Analyst</p>
                 <p class="hero-tagline" data-i18n="hero_title">Transformer la donnée<br><span class="gradient-text">en décisions éclairées</span></p>
                 <p class="hero-description" data-i18n="hero_desc">Après un parcours en droit public, j'ai entrepris une reconversion vers l'informatique, avant d'orienter mon parcours vers l'analyse de données et la BI. Aujourd'hui Data Analyst, je mobilise l'analyse, la visualisation et les tableaux de bord pour aider les organisations à éclairer leurs décisions. J'ai notamment mené une dizaine d'études pour de grands comptes. Titulaire d'un Master en IA et Intelligence Économique, j'allie rigueur juridique, culture IT et pratique de la data.</p>
-                <div class="hero-stats" role="list" aria-label="Chiffres clés">
-                    <div class="stat" role="listitem">
-                        <span class="stat-value" data-count="10" data-suffix="+">10+</span>
-                        <span class="stat-label" data-i18n="stat_studies">Études data menées</span>
-                    </div>
-                    <div class="stat" role="listitem">
-                        <span class="stat-value" data-count="200" data-suffix="+">200+</span>
-                        <span class="stat-label" data-i18n="stat_countries">Pays analysés</span>
-                    </div>
-                    <div class="stat" role="listitem">
-                        <span class="stat-value" data-count="30" data-suffix="+">30+</span>
-                        <span class="stat-label" data-i18n="stat_creds">Titres &amp; certifications</span>
-                    </div>
-                </div>
                 <div class="hero-cta">
                     <a href="#projects" class="btn btn-primary"><span data-i18n="hero_cta1">Découvrir mes projets</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 5L12 10L7 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
                     <a href="#contact" class="btn btn-secondary"><span data-i18n="hero_cta2">Me contacter</span></a>
                 </div>
+                <ul class="hero-social">
+                    <li><a href="https://www.linkedin.com/in/maximendacleu" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg><span>LinkedIn</span></a></li>
+                    <li><a href="https://github.com/maxin-dac" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
+                    <li><a href="https://gravatar.com/maximendacleu" target="_blank" rel="noopener" aria-label="Gravatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-1.326 0-2.4 1.074-2.4 2.4v8.4c0 1.324 1.074 2.398 2.4 2.398s2.4-1.074 2.4-2.398V5.21c2.795.99 4.799 3.654 4.799 6.789 0 3.975-3.225 7.199-7.199 7.199S4.801 15.975 4.801 12c0-1.989.805-3.789 2.108-5.091.938-.938.938-2.458 0-3.396s-2.458-.938-3.396 0C1.344 5.686 0 8.686 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12S18.627 0 12 0"/></svg><span>Gravatar</span></a></li>
+                </ul>
             </div>
             <div class="hero-image">
                 <div class="profile-frame">
@@ -2332,7 +2333,6 @@ const I18N = {
     fr: {
         nav_about: "À propos", nav_projects: "Projets", nav_skills: "Compétences", nav_certs: "Apprentissage & pratique", nav_contact: "Contact",
         hero_badge: "Data Analyst · BI Analyst",
-        stat_studies: "Études data menées", stat_countries: "Pays analysés", stat_creds: "Titres & certifications",
         hero_title: "Transformer la donnée<br><span class=\"gradient-text\">en décisions éclairées</span>",
         hero_desc: "Après un parcours en droit public, j'ai entrepris une reconversion vers l'informatique, avant d'orienter mon parcours vers l'analyse de données et la BI. Aujourd'hui Data Analyst, je mobilise l'analyse, la visualisation et les tableaux de bord pour aider les organisations à éclairer leurs décisions. J'ai notamment mené une dizaine d'études pour de grands comptes. Titulaire d'un Master en IA et Intelligence Économique, j'allie rigueur juridique, culture IT et pratique de la data.",
         hero_cta1: "Découvrir mes projets", hero_cta2: "Me contacter",
@@ -2443,7 +2443,6 @@ const I18N = {
     en: {
         nav_about: "About", nav_projects: "Projects", nav_skills: "Skills", nav_certs: "Learning and practice", nav_contact: "Contact",
         hero_badge: "Data Analyst · BI Analyst",
-        stat_studies: "Data studies delivered", stat_countries: "Countries analyzed", stat_creds: "Credentials & certifications",
         hero_title: "Turning data<br><span class=\"gradient-text\">into informed decisions</span>",
         hero_desc: "After starting my career in public law, I retrained in IT and then moved into data analytics and BI. Today, as a Data Analyst, I use analysis, visualization, and dashboards to help organizations make informed decisions. My experience includes delivering over ten studies for major clients. With a Master's degree in AI and Business Intelligence, I bring together legal rigour, an IT background, and hands-on data work.",
         hero_cta1: "Explore my projects", hero_cta2: "Contact me",
@@ -2736,28 +2735,7 @@ if (finePointer && !reducedMotion) {
     });
 }
 
-/* ===== Compteurs animés du hero ===== */
-const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = parseInt(el.dataset.count, 10);
-        const suffix = el.dataset.suffix || '';
-        statObserver.unobserve(el);
-        if (reducedMotion || !Number.isFinite(target)) { el.textContent = target + suffix; return; }
-        const dur = 1300;
-        const t0 = performance.now();
-        const tick = now => {
-            const p = Math.min((now - t0) / dur, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = Math.round(target * eased) + suffix;
-            if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-    });
-}, { threshold: 0.6 });
-document.querySelectorAll('.stat-value[data-count]').forEach(el => statObserver.observe(el));
-
+/* ===== Apparition en cascade des cartes projets ===== */
 const gridObserver = new IntersectionObserver((entries) => {
     let i = 0;
     entries.forEach(entry => {
