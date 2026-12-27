@@ -1054,6 +1054,7 @@ html[data-theme="dark"] .btn-secondary:hover { color: var(--yellow-400); border-
 .powerbi-title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.65rem; }
 .powerbi-title::before { content: ''; flex-shrink: 0; width: 4px; height: 1.15em; border-radius: 999px; background: linear-gradient(180deg, var(--yellow-400), var(--teal-400)); }
 .powerbi-intro { color: var(--gray-600); font-size: 0.9375rem; line-height: 1.7; }
+.powerbi-header .project-link { margin-top: 1rem; }
 .powerbi-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .powerbi-item {
     display: flex;
@@ -1456,6 +1457,7 @@ html.pbi-lightbox-open { overflow: hidden; }
             <div class="powerbi-header fade-in">
                 <h3 class="powerbi-title" data-i18n="pbi_title">Tableaux de bord Power BI</h3>
                 <p class="powerbi-intro" data-i18n="pbi_intro">Des tableaux de bord interactifs conçus dans Power BI Desktop (Power Query, DAX). Certains prolongent un projet présenté ci-dessus, d'autres sont des analyses autonomes. Chaque rapport est téléchargeable au format .pbix pour être exploré librement ; cliquez sur une capture pour l'agrandir.</p>
+                <a href="https://github.com/maxin-dac/powerbi-dashboards" target="_blank" rel="noopener" class="project-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-i18n="pbi_repo_link">Voir le dépôt GitHub des dashboards Power BI</span></a>
             </div>
             <div class="powerbi-list">
                 <article class="powerbi-item fade-in">
@@ -1530,6 +1532,21 @@ html.pbi-lightbox-open { overflow: hidden; }
                         <p class="powerbi-desc" data-i18n="pbi_p5_desc">Rapport en 6 pages issu de la Himalayan Database (archives d'Elizabeth Hawley) : 11 000 expéditions d'alpinisme dans l'Himalaya népalais, 89 000 membres et 480 sommets entre 1905 et 2024.</p>
                         <div class="powerbi-foot">
                             <a href="powerbi/pbix_files/Himalayan_Expeditions.pbix" download class="powerbi-download"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="pbi_download">Télécharger le .pbix</span></a>
+                        </div>
+                    </div>
+                </article>
+                <article class="powerbi-item fade-in">
+                    <button type="button" class="powerbi-shot" data-pbi-zoom>
+                        <img src="powerbi/screenshots/MissionsSpatiales.webp" alt="Aperçu du dashboard Power BI Missions spatiales" width="970" height="545" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                        <span class="powerbi-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i18n="pbi_zoom">Agrandir</span></span>
+                    </button>
+                    <div class="powerbi-details">
+                        <div class="powerbi-head">
+                            <h4 class="powerbi-name" data-i18n="pbi_p6_name">Missions spatiales</h4>
+                        </div>
+                        <p class="powerbi-desc" data-i18n="pbi_p6_desc">Rapport en 5 pages sur 5 866 lancements spatiaux recensés depuis 1957 : vue d'ensemble, taux de réussite (91,3 %), pays et opérateurs, fusées et sites de lancement, avec filtres par année et par statut.</p>
+                        <div class="powerbi-foot">
+                            <a href="powerbi/pbix_files/MissionsSpatiales.pbix" download class="powerbi-download"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="pbi_download">Télécharger le .pbix</span></a>
                         </div>
                     </div>
                 </article>
@@ -2364,6 +2381,7 @@ const I18N = {
         pbi_download: "Télécharger le .pbix",
         pbi_zoom: "Agrandir",
         pbi_close: "Fermer",
+        pbi_repo_link: "Voir le dépôt GitHub des dashboards Power BI",
         pbi_p1_desc: "Version Power BI du tableau de bord d'intelligence économique mondiale : lecture PESTEL de 217 pays à travers 58 indicateurs de la Banque Mondiale, organisée en 6 vues coordonnées.",
         pbi_p2_desc: "Version Power BI du CO2 Atlas : évolution des émissions mondiales de CO2 fossile (1750–2025) et du réchauffement climatique (1850–2025), avec 223 pays et territoires et des vues interactives par pays et par année.",
         pbi_p3_desc: "Version Power BI du Country Risk Desk : analyse macro-financière du risque pays sur 217 économies et 17 indicateurs, avec notations souveraines (S&P, Moody's, Fitch).",
@@ -2371,6 +2389,8 @@ const I18N = {
         pbi_p4_desc: "Rapport en 3 pages sur 6 271 attaques de requins recensées de 1900 à 2025 (Global Shark Attack File) : tendances annuelles, pays et zones les plus touchés, parties du corps, moments de la journée et espèces, après nettoyage et analyse de texte des données brutes.",
         pbi_p5_name: "Expéditions himalayennes",
         pbi_p5_desc: "Rapport en 6 pages issu de la Himalayan Database (archives d'Elizabeth Hawley) : 11 000 expéditions d'alpinisme dans l'Himalaya népalais, 89 000 membres et 480 sommets entre 1905 et 2024.",
+        pbi_p6_name: "Missions spatiales",
+        pbi_p6_desc: "Rapport en 5 pages sur 5 866 lancements spatiaux recensés depuis 1957 : vue d'ensemble, taux de réussite (91,3 %), pays et opérateurs, fusées et sites de lancement, avec filtres par année et par statut.",
                 skills_tag: "Compétences", skills_title: "Stack technique & outils",
         skills_sub: "Une sélection de technologies sur lesquelles j'ai la main.",
         sk_python: "Analyse de données, IA, automatisation", sk_jupyter: "Exploration de données, visualisation, notebooks interactifs",
@@ -2474,6 +2494,7 @@ const I18N = {
         pbi_download: "Download the .pbix",
         pbi_zoom: "Enlarge",
         pbi_close: "Close",
+        pbi_repo_link: "View the Power BI dashboards GitHub repository",
         pbi_p1_desc: "Power BI version of the global economic intelligence dashboard: a PESTEL reading of 217 countries across 58 World Bank indicators, organised into 6 coordinated views.",
         pbi_p2_desc: "Power BI version of the CO2 Atlas: global fossil CO2 emissions (1750–2025) and climate warming (1850–2025), covering 223 countries and territories with interactive views by country and year.",
         pbi_p3_desc: "Power BI version of the Country Risk Desk: macro-financial country risk analysis across 217 economies and 17 indicators, with sovereign ratings (S&P, Moody's, Fitch).",
@@ -2481,6 +2502,8 @@ const I18N = {
         pbi_p4_desc: "A 3-page report on 6,271 shark attacks recorded from 1900 to 2025 (Global Shark Attack File): annual trends, most affected countries and areas, body parts, time of day and species, after cleaning the raw data and running text analysis.",
         pbi_p5_name: "Himalayan Expeditions",
         pbi_p5_desc: "A 6-page report based on the Himalayan Database (Elizabeth Hawley's archives): 11,000 climbing expeditions in the Nepalese Himalaya, 89,000 members and 480 peaks between 1905 and 2024.",
+        pbi_p6_name: "Space Missions",
+        pbi_p6_desc: "A 5-page report on 5,866 space launches recorded since 1957: overview, success rate (91.3%), countries and operators, rockets and launch sites, with filters by year and status.",
                 skills_tag: "Skills", skills_title: "Tech stack & tools",
         skills_sub: "A selection of technologies over which I have control.",
         sk_python: "Data analysis, AI, automation", sk_jupyter: "Data exploration, visualization, interactive notebooks",
